@@ -80,3 +80,7 @@ docs/               screenshots used in this README
 ## License
 
 MIT - see [LICENSE](LICENSE).
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
