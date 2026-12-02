@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumio Valedex - what do I need on the final?</title>
+<meta name="description" content="Weighted grade calculator that answers the one question students actually ask: what do I need on the rest of this course?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f59e0b'/%3E%3Ctext x='16' y='23' font-family='system-ui,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23231403'%3E%25%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true"></span>
+    <span class="wordmark">Lumio <b>Valedex</b></span>
+    <span class="tagline">what you need on the rest of the course</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="icon-btn" id="themeBtn" aria-label="Switch theme" title="Theme">T</button>
+    <button class="ghost-btn" id="printBtn">Print</button>
+    <button class="ghost-btn" id="backupBtn">Backup</button>
+  </div>
+</header>
+
+<main>
+  <section class="gpa-card" aria-label="GPA">
+    <div>
+      <span class="stat-label">GPA so far</span>
+      <strong id="gpaValue">-</strong>
+      <span class="muted" id="gpaCredits">no graded courses</span>
+    </div>
+    <div class="gpa-target">
+      <label for="gpaTarget">Target GPA</label>
+      <input id="gpaTarget" type="number" min="0" max="4" step="0.05" value="3.5">
+      <span class="muted" id="gpaNeeded"></span>
+    </div>
+  </section>
+
+  <div class="view-head">
+    <h1>Courses</h1>
+    <form id="addCourseForm" class="inline-form">
+      <label class="sr-only" for="newCourseName">Course name</label>
+      <input id="newCourseName" type="text" placeholder="Course name" maxlength="60">
+      <label class="sr-only" for="newCourseCredits">Credit hours</label>
+      <input id="newCourseCredits" type="number" min="0" max="12" step="0.5" value="3" class="credits-input" title="Credit hours">
+      <button class="primary-btn" type="submit">Add course</button>
+    </form>
+  </div>
+
+  <div id="courses" class="courses"></div>
+  <p class="empty" id="empty">Add your courses, put the weights from the syllabus in, and the calculator tells you what each remaining exam has to score.</p>
+
+  <p class="foot-note">Saved in this browser only. Nothing is sent anywhere; there is no account.</p>
+</main>
+
+<footer class="footer">
+  <span id="footCount">0 courses</span>
+  <span class="dot">-</span>
+  <span>Weights are percentages of the final grade; leave a score blank until it is graded</span>
+</footer>
+
+<dialog id="backupDialog" class="dialog">
+  <form method="dialog" class="dialog-body">
+    <h2>Backup and restore</h2>
+    <p class="hint">A backup holds every course, category and score. Restoring replaces what is in this browser.</p>
+    <div class="row wrap">
+      <button class="primary-btn" type="button" id="exportJson">Download backup (.json)</button>
+      <label class="ghost-btn file-label">Restore<input type="file" id="restoreFile" accept="application/json,.json" hidden></label>
+    </div>
+    <p class="preview" id="backupStatus"></p>
+    <menu class="dialog-actions"><button class="ghost-btn" value="close">Close</button></menu>
+  </form>
+</dialog>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
