@@ -6,6 +6,14 @@ You put in the weights from the syllabus, type the scores you already have, and 
 
 ![Course view with two courses](docs/screenshot-main.png)
 
+## Start here
+
+1. Open https://lumiocraft.github.io/valedex/ in any browser. Nothing to install, no account, no uploads.
+2. Add a course, then enter the categories and weights from your syllabus.
+3. Type the scores you already have. The page shows the score the remaining work has to reach for your target, and says plainly when that target is out of reach.
+
+Courses stay in this browser; **Back up** downloads them as JSON so you can move them to another machine.
+
 ## What it does
 
 - **Per-course "what do I need"** - the required score on everything still ungraded, for your target (default 80%).
